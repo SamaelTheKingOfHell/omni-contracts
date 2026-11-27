@@ -1,0 +1,6 @@
+# Build workspace for the Solana verified build of omni-launch (solana-verify needs a root Cargo.lock).
+# The lock is omni-launch/Cargo.lock unchanged; no profile is set, so compiler settings are the crates' defaults.
+[workspace]
+resolver = "2"
+members = ["omni-launch"]
+exclude = ["omni-gpu-release", "omni-jupiter-adapter", "omni-membership", "omni-staking-rewards", "omni-launch/integration-v3/attacks/cpi-wrapper"]

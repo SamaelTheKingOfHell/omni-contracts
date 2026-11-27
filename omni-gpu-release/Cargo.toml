@@ -1,0 +1,34 @@
+[package]
+name = "omni-gpu-release"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "omni_gpu_release"
+
+[features]
+# A build must choose its timing explicitly: `devnet-rehearsal` (short notice/epoch/claim window) or `production`.
+default = []
+devnet-rehearsal = []
+production = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "omni-treasury-reserve/idl-build", "omni-launch/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=0.32.1"
+anchor-spl = { version = "=0.32.1", default-features = false, features = ["token", "associated_token"] }
+omni-treasury-reserve = { path = "../omni-treasury-reserve", features = ["cpi"] }
+omni-launch = { path = "../omni-launch", features = ["cpi"] }
+solana-program = "=2.2.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

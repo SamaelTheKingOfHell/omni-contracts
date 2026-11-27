@@ -1,0 +1,17 @@
+[package]
+name = "laminus-omni-jupiter-adapter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+description = "Forkable host-only custom OMNI market quoting and native Jupiter integration candidate"
+
+[dependencies]
+jupiter-amm-interface = { git = "https://github.com/jup-ag/jupiter-amm-interface", rev = "70f56e0495b7c818e4c38e37b2007656892ca2a1" }
+omni-curve-core = { path = "../omni-curve-core" }
+solana-account = "=4.3.1"
+solana-instruction = "=3.4.0"
+solana-pubkey = { version = "=4.2.0", features = ["curve25519", "sha2"] }
+rust_decimal = "=1.40.0"
+sha2 = "=0.10.9"
+serde_json = "=1.0.149"

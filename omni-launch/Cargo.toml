@@ -1,0 +1,36 @@
+[package]
+name = "omni-launch"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "omni_launch"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "omni-treasury-reserve/idl-build", "omni-quote-rewards/idl-build"]
+anchor-debug = []
+# Local and Devnet rehearsals only: a 60-second forced-graduation notice instead of 7 days. Never for mainnet.
+rehearsal-timing = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "=0.32.1", features = ["init-if-needed"] }
+anchor-spl = { version = "=0.32.1", default-features = false, features = ["token", "token_2022", "token_2022_extensions"] }
+omni-curve-core = { path = "../omni-curve-core" }
+omni-treasury-reserve = { path = "../omni-treasury-reserve", features = ["cpi"] }
+omni-quote-rewards = { path = "../omni-quote-rewards", features = ["cpi"] }
+omni-founder-rewards = { path = "../omni-founder-rewards", features = ["cpi"] }
+mpl-token-metadata = "=5.1.1"
+solana-program = "=2.2.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

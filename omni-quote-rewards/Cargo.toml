@@ -1,0 +1,32 @@
+[package]
+name = "omni-quote-rewards"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "omni_quote_rewards"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "omni-treasury-reserve/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "=0.32.1", features = ["init-if-needed"] }
+anchor-spl = { version = "=0.32.1", features = ["token", "associated_token"] }
+mpl-core = "=0.11.2"
+solana-program = "=2.2.1"
+omni-revenue-core = { path = "../omni-revenue-core" }
+omni-treasury-reserve = { path = "../omni-treasury-reserve", features = ["cpi"] }
+omni-founder-rewards = { path = "../omni-founder-rewards", features = ["cpi"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

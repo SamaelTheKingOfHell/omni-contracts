@@ -1,0 +1,14 @@
+[package]
+name = "omni_cpi_wrapper"
+version = "0.1.0"
+edition = "2021"
+description = "Attack-only test program (LOCAL validator): re-invokes one instruction of a target program N times via CPI."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "=2.3.0"
+
+[workspace]

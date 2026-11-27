@@ -1,0 +1,32 @@
+# Launch program source
+
+- `lib.rs`: Public curve/pool, checked graduation, LP matching and governed team-transfer entry points.
+- `state.rs`: Immutable launch terms, tracked capital and cumulative fee buckets.
+- `contexts.rs`: Canonical mint/vault, signer and token-owner constraints.
+- `initialize.rs`: Atomic canonical immutable metadata, fixed-supply minting into separate 37.5% V1 community, 32.5% GPU, 10% team and 20% trading vaults and mint-authority removal.
+- `metadata.rs`: Official Token Metadata CPI before authority revocation, fixed Omnilore Protocol/OMNI identity and decoded immutable Fungible verification.
+- `metadata_tests.rs`: Controlled URI, exact Protocol name, previous-name rejection, immutable identity, standard and authority cases; no chain acceptance evidence.
+- `swaps.rs`: Shared checked quote consumption, capital/fee separation and protected-token transfers.
+- `transfers.rs`: Checked classic-SPL transfer helpers with explicit PDA signing.
+- `errors.rs`: Program-specific fail-closed errors.
+- `events.rs`: Public initialization and actual swap accounting records.
+- `pool_contexts.rs`: Canonical graduation, pool swap and voluntary matching-liquidity account constraints.
+- `pool_swaps.rs`: Actual pool settlement with LP fees retained and protocol receipts escrowed.
+- `graduation.rs`: Real capital and original reserve checks, price-matched pool funding and matching-token LP-fee addition.
+- `forced_graduation.rs`: The way out if the curve stalls: a two-governor announcement (90 days in or half sold), a 7-day notice with buys stopped and sells open, then a permissionless graduation at the current curve price that burns unsold tokens and the unearned share of the team, community and GPU allocations (the supply shrinks with the sale).
+- `forced_tests.rs`: When a forced graduation can be announced, its notice, the team's earned share, and the permanent buy stop.
+- `treasury.rs`: Once-only 10% team transfer to the exact treasury reserve program/policy; never a supplied personal wallet.
+- `community_state.rs`: Immutable category budgets, pending distribution terms and permanent claim receipts.
+- `community_contexts.rs`: Canonical community, governance, distribution and recipient account constraints.
+- `community_governance.rs`: Threshold-approved, delayed publication and irrevocable award budget reservation.
+- `community_proof.rs`: Domain-bound Merkle-sum proofs for exact award and points totals.
+- `community_claims.rs`: Owner-requested post-graduation token settlement with global receipt replay fencing.
+- `community_tests.rs`: Controlled budget, time, governance and proof regressions; execution belongs to testers.
+- `gpu_state.rs`: Fixed 325/275/100 community partition, isolated reserve and one-time activation terms.
+- `gpu_contexts.rs`: Canonical GPU custody, original governor roster and fixed future settlement destination constraints.
+- `gpu_activation.rs`: Threshold proposal/approval and delayed one-time migration; no GPU job processing or administrator withdrawal.
+- `gpu_target.rs`: Immutable Loader-v3 linkage, exact deployed code hash and zero-tail validation.
+- `gpu_tests.rs`: Controlled allocation, custody layout, target identity, timing, replay and destination regressions.
+- `fee_contexts.rs` / `fee_routing.rs`: Threshold-approved once-only quote custody and permissionless full protocol forwarding, preserving LP and lifetime counters.
+- `fee_policy_contexts.rs` / `fee_policy.rs`: Original-reserve threshold/timelock control of prospective treasury/staking weights only.
+- `fee_tests.rs`: Authored v2 serialization, forwarded liability, epoch preservation and insolvency regressions; unexecuted.

@@ -13,7 +13,8 @@ import { decodeLaunchAccount } from '../../../scripts/omni-launch/launch-account
 
 const endpoint = process.argv[2];
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(endpoint ?? '')) throw Error('Local validator endpoint only');
-const PROGRAM = 'GqwNGan48cjVyt2kCquygdianxb5bLVoi5AHcXmn8cvt';
+// The program address the validator loads (run.sh exports it); the program checks its own ID.
+const PROGRAM = process.env.OMNI_V3_PROGRAM ?? '7GdGenKTgzXycWdbpEyxC3K2gN4Rb42H8Dy6MMi33yqv';
 const rpc = new Connection(endpoint, 'confirmed');
 const USDT = 1_000_000n, OMNI = 1_000_000n;
 // The approved launch terms (docs/qa/key-loss-recovery-20261108/m09-snapshot/intake/DEPLOYMENT_INPUTS.json).

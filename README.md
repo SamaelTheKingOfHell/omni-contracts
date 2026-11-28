@@ -3,7 +3,7 @@
 The Solana programs behind the OMNI token launch for [Omnilore](https://omnilore.ink), published so anyone can read
 them and check that a deployed program is exactly this code.
 
-- **Source commit:** `22584f03c95ebc3fa6114046921ae6f78baf3d51` of the private Omnilore repository (`contracts/`).
+- **Source commit:** `1c7c7dff3bdd5f0c93b034a3aa12dc772352943e` of the private Omnilore repository (`contracts/`).
 - **Programs:** `omni-launch` (bonding curve, pool, funding-only guards, forced graduation and wind-down),
   `omni-curve-core` (curve and pool arithmetic), `omni-treasury-reserve` (governed reserves), `omni-quote-rewards`,
   `omni-founder-rewards`, `omni-gpu-release` and supporting crates. Each folder has an `INDEX.md`.

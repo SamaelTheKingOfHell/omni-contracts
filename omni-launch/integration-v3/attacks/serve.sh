@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Attack-round validator (WSL). Unlike ../run.sh it loads the EXACT Devnet v3 bytes (read-only dump, SHA-256 checked
 # against 5b4649d0...), the same dependency dumps, and the attack-only CPI wrapper. Stops when $work/stop appears.
+# Run attacks.mjs with OMNI_V3_PROGRAM=GqwNGan48cjVyt2kCquygdianxb5bLVoi5AHcXmn8cvt (the address this loads).
 set -euo pipefail
 tools="$HOME/.local/share/omnilore-tools"
 export PATH="$tools/solana-release/bin:$PATH"

@@ -46,7 +46,9 @@ use treasury::*;
 
 // Development identity only; not a deployed program or a production signer.
 // Contract version 3 (funding-only guards; Devnet rehearsal identity). Version 2 is 6xdhUaK9nNhHL6ZF3xqvkhn63MVvxy9R8oPimhsQHkbF; version 1 is HB2sRDxKXw3va8QsummKRbaAQzXeccbqi953f7hNL1S1.
-declare_id!("GqwNGan48cjVyt2kCquygdianxb5bLVoi5AHcXmn8cvt");
+// Dress-rehearsal identity (28 November 2026): deployed immutable from the verified build. The upgradeable v3
+// rehearsal program GqwNGan48cjVyt2kCquygdianxb5bLVoi5AHcXmn8cvt runs the same code from public omni-contracts 202fcf5.
+declare_id!("7GdGenKTgzXycWdbpEyxC3K2gN4Rb42H8Dy6MMi33yqv");
 
 #[program]
 pub mod omni_launch {

@@ -9,7 +9,7 @@ import { initializeFeeRoutingInstruction } from '../../../../scripts/omni-launch
 import { initializeCommunityInstruction } from '../../../../scripts/omni-launch/community-instructions.mjs';
 import { decodeLaunchAccount } from '../../../../scripts/omni-launch/launch-account.mjs';
 
-export const PROGRAM = 'GqwNGan48cjVyt2kCquygdianxb5bLVoi5AHcXmn8cvt';
+export const PROGRAM = process.env.OMNI_V3_PROGRAM ?? '7GdGenKTgzXycWdbpEyxC3K2gN4Rb42H8Dy6MMi33yqv';  // run.sh / serve.sh export the loaded address
 export const WRAPPER = 'CPiWrapper1111111111111111111111111111111111';
 export const USDT = 1_000_000n, OMNI = 1_000_000n;
 export const TERMS = { originalSupply: '1000000000000000', saleCapTokens: '100000000000000', questBudget: '275000000000000', competitionBudget: '100000000000000',

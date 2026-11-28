@@ -18,7 +18,9 @@ use contexts::*;
 use merkle::UnitNode;
 use state::{BatchTerms, GpuConfig};
 
-declare_id!("BwkK8ZTuepAXeBdudBu5vt7hxF7vzsAuvbmwcai8XfCG");
+// Dress-rehearsal identity (28 November 2026), built against launch 7GdGenKT…; the v3 rehearsal build is
+// BwkK8ZTuepAXeBdudBu5vt7hxF7vzsAuvbmwcai8XfCG.
+declare_id!("FPGpK3w45sDHFQDDYcTunSLKtvUHrHREgPx4SS8u5E6N");
 
 #[program]
 pub mod omni_gpu_release {

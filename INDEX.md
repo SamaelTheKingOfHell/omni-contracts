@@ -11,3 +11,4 @@
 - `omni-staking-rewards/`: Separate fixed-supply OMNI principal and time-weighted SOL fee-reward escrow.
 - `omni-treasury-reserve/`: Existing unlocked OMNI custody with exact, independently approved future fundraising allocations.
 - `omni-gpu-release/`: Immutable GPU allocation release: the quest rule enforced on-chain, a bounded governor-signed rate controller and owner-claimed merkle batches; Devnet build only, not deployed.
+- `verified-build/`: the root workspace and lock that `scripts/omni-contracts-publish.mjs` places at the root of the public repository for `solana-verify` builds.
